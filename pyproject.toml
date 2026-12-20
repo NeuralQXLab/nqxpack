@@ -1,15 +1,14 @@
 [project]
 name = "nqxpack"
 version = "0.2.0"
-description = "Library to serialise objects arising from scientific and Machine Learning libraries, including NetKet."
+description = "Library to serialise objects arising from scientific and Machine Learning libraries."
 readme = "README.md"
 authors = [{ name = "Filippo Vicentini", email = "filippovicentini@gmail.com" }]
 requires-python = ">=3.13"
 dependencies = ["jax>=0.4.35", "flax>=0.12.0", "numpy>=2", "orjson"]
 
 [project.optional-dependencies]
-netket = ["netket>=3.24.0"]
-all = ["nqxpack[netket]", "omegaconf>=2"]
+all = ["omegaconf>=2"]
 
 [project.scripts]
 nqxpack = "nqxpack:main"
@@ -22,7 +21,7 @@ build-backend = "hatchling.build"
 dev = [
     "pre-commit>=4.1.0",
     "pytest>=8.3.4",
-    "netket>=3.24.0",
+    "netket",
     "omegaconf>=2",
 ]
 docs = [
@@ -77,6 +76,6 @@ ignore = [
 
 [tool.uv.sources]
 neuralqxlab-sphinx-theme = { git = "https://github.com/NeuralQXLab/neuralqxlab-sphinx-theme" }
-# TODO: Remove this override once netket>=3.24.0 is released with the
-# nqxpack_registry entry point (netket/netket PR pending).
+# Dev/CI only: point netket to the branch with the nqxpack_registry entry point.
+# TODO: Remove once netket with the entry point is released on PyPI.
 netket = { git = "https://github.com/netket/netket", branch = "nqxpack-registry-entry-point" }

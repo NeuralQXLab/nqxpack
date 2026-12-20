@@ -23,10 +23,11 @@ or (but seriously, stop using pip and start using uv)
 pip install nqxpack
 ```
 
-For NetKet support, install with the `netket` extra:
+For NetKet support, install both `nqxpack` and `netket` — the serializers are
+discovered automatically via the `nqxpack_registry` entry point:
 
 ```bash
-uv add "nqxpack[netket]"
+uv add nqxpack netket
 ```
 
 ### With `flax.linen`
