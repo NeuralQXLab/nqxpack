@@ -76,6 +76,6 @@ ignore = [
 
 [tool.uv.sources]
 neuralqxlab-sphinx-theme = { git = "https://github.com/NeuralQXLab/neuralqxlab-sphinx-theme" }
-# Dev/CI only: point netket to the branch with the nqxpack_registry entry point.
+# Dev/CI only: point netket to main (has the nqxpack_registry entry point).
 # TODO: Remove once netket with the entry point is released on PyPI.
-netket = { git = "https://github.com/netket/netket", branch = "nqxpack-registry-entry-point" }
+netket = { git = "https://github.com/netket/netket", branch = "main" }
