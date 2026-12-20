@@ -18,7 +18,7 @@ from nqxpack._src.lib_v1 import (
     deserialize_object,
 )
 
-from .. import common
+from test import common
 
 # A module whose *import* has the side effect of registering a custom
 # serializer/deserializer for the class it defines. The deserializer tags the

@@ -5,7 +5,7 @@ import jax
 import pytest
 
 import nqxpack
-from nqxpack._src import distributed
+from test.common import distributed
 from netket._src.nqxpack_registry.serialization import _SPIN_HAS_INVERTED_ORDERING
 import netket as nk
 

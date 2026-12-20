@@ -8,9 +8,7 @@ import jax
 
 
 from nqxpack._src.contextmgr import current_context
-
-VERSION = 1.1
-METADATA_VERSION = VERSION
+from nqxpack._src.format_versions import METADATA_VERSION
 
 
 def generate_metadata(format_version, versioninfo, extra_metadata=None):

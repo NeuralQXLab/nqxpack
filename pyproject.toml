@@ -74,7 +74,6 @@ ignore = [
 "examples/*" = ["F401", "E402"]
 "docs/conf.py" = ["F401", "E402"]
 "docs/sphinx_extensions/*" = ["F401", "E402", "UP"]
-"test/**" = ["TID252"]
 
 [tool.uv.sources]
 neuralqxlab-sphinx-theme = { git = "https://github.com/NeuralQXLab/neuralqxlab-sphinx-theme" }

@@ -17,7 +17,7 @@ from nqxpack._src.lib_v1.asset_lib import (
     FolderAssetManager,
 )
 
-from .. import common
+from test import common
 
 
 def _make_inmemory(tmp_path, path, remove_root):
