@@ -1,6 +1,6 @@
 [project]
 name = "nqxpack"
-version = "0.2.0"
+version = "0.2.1"
 description = "Library to serialise objects arising from scientific and Machine Learning libraries."
 readme = "README.md"
 authors = [{ name = "Filippo Vicentini", email = "filippovicentini@gmail.com" }]
@@ -32,7 +32,7 @@ docs = [
 
 # Development tools
 [tool.bumpversion]
-current_version = "0.2.0"
+current_version = "0.2.1"
 commit = true
 tag = true
 tag_name = "v{new_version}"
