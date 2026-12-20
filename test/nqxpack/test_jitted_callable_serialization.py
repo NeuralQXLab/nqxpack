@@ -16,7 +16,6 @@ import pytest
 import nqxpack
 from nqxpack._src.errors import MainScopeError
 
-
 # A mix of PjitFunction (tanh/silu/sigmoid), custom_jvp (relu) and a plain
 # function (gelu), all stored as a value to be serialized by reference.
 JITTED_OR_CUSTOM_GRAD = [

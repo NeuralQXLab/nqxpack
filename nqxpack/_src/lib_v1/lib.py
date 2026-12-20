@@ -191,8 +191,7 @@ def serialize_custom_object(obj):
             return serialization_fun(obj)
         else:
             global_path = current_context().path
-            raise NotImplementedError(
-                f"""
+            raise NotImplementedError(f"""
                     Cannot serialize closure object of type `{_qualname(obj)}` : `{obj}`
                     found at path `{global_path}`.
 
@@ -202,8 +201,7 @@ def serialize_custom_object(obj):
                 register_closure_simple_serialization(
                     parent_function, {obj.__name__}, original_qualname='{_qualname(obj)}'
                     )
-                """
-            )
+                """)
 
     elif isinstance(obj, FunctionType):
         if obj.__name__ == obj.__qualname__:  # top-level function
@@ -239,8 +237,7 @@ def deserialize_custom_object(obj):
             return deserialization_fun(obj)
         except Exception as err:
             global_path = current_context().path
-            raise RuntimeError(
-                f"""
+            raise RuntimeError(f"""
                 Impossible to reconstruct object of type `{target_str}` at {global_path}.
 
                 The custom deserialization function was called with the following arguments,
@@ -248,8 +245,7 @@ def deserialize_custom_object(obj):
 
                 The argumnts where:
                 {obj}
-                """
-            ) from err
+                """) from err
     else:
         global_path = current_context().path
         raise ValueError(

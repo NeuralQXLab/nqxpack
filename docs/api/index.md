@@ -41,6 +41,9 @@ automatically when `nqxpack` is imported.
 | `nqxpack._src.registry.stdlib` | `functools.partial`, `frozenset`, `complex` |
 | `nqxpack._src.registry.jax` | JAX arrays, dtypes |
 | `nqxpack._src.registry.flax` | `flax.linen` modules, `flax.nnx` graph definitions |
-| `nqxpack._src.registry.netket` | `MCState`, Hilbert spaces, samplers, models |
-| `nqxpack._src.registry.netket_operator` | NetKet operators |
 | `nqxpack._src.registry.hydra` | OmegaConf / Hydra config nodes |
+
+NetKet types (Hilbert spaces, samplers, operators, variational states, ...) are
+serialised through serializers that live in the NetKet package itself and are
+discovered via the `nqxpack_registry` entry point. See the NetKet documentation
+for details.

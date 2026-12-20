@@ -1,14 +1,14 @@
 [project]
 name = "nqxpack"
-version = "0.1.17"
+version = "0.2.0"
 description = "Library to serialise objects arising from scientific and Machine Learning libraries, including NetKet."
 readme = "README.md"
 authors = [{ name = "Filippo Vicentini", email = "filippovicentini@gmail.com" }]
-requires-python = ">=3.11"
+requires-python = ">=3.13"
 dependencies = ["jax>=0.4.35", "flax>=0.12.0", "numpy>=2", "orjson"]
 
 [project.optional-dependencies]
-netket = ["netket>=3.22.3"]
+netket = ["netket>=3.24.0"]
 all = ["nqxpack[netket]", "omegaconf>=2"]
 
 [project.scripts]
@@ -22,7 +22,7 @@ build-backend = "hatchling.build"
 dev = [
     "pre-commit>=4.1.0",
     "pytest>=8.3.4",
-    "netket>=3.22.3",
+    "netket>=3.24.0",
     "omegaconf>=2",
 ]
 docs = [
@@ -32,14 +32,8 @@ docs = [
 ]
 
 # Development tools
-[tool.black]
-line-length = 88
-target-version = ['py310', 'py311', 'py312', 'py313']
-include = '\.pyi?$'
-exclude = '''/(\.eggs|\.git|\.hg|\.mypy_cache|\.tox|\.venv|_build|buck-out|build|dist)/'''
-
 [tool.bumpversion]
-current_version = "0.1.17"
+current_version = "0.2.0"
 commit = true
 tag = true
 tag_name = "v{new_version}"
@@ -62,23 +56,28 @@ doctest_optionflags = "NORMALIZE_WHITESPACE IGNORE_EXCEPTION_DETAIL NUMBER"
 testpaths = ["test"]
 
 [tool.ruff]
-target-version = "py310"
+target-version = "py313"
 line-length = 88
-#exclude = []
+exclude = ["docs/conf.py", "*.ipynb", "*.md"]
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "D410"]
-fixable = ["E", "F", "W", "D"]
+select = ["E", "F", "W", "D410", "UP", "TID252", "TC010"]
+fixable = ["E", "F", "W", "D", "UP"]
 ignore = [
-    "E501","E731","E741",
-    "D100","D101","D102","D103","D105","D107","D404","D417"
-    ]
+    "E501","E731","E721","E701","E741",
+    "D100","D101","D102","D103","D105","D107","D404","D417",
+    "UP007","UP035","UP046","UP047",
+]
 
 [tool.ruff.lint.per-file-ignores]
 "__init__.py" = ["E402", "F401"]
 "examples/*" = ["F401", "E402"]
 "docs/conf.py" = ["F401", "E402"]
 "docs/sphinx_extensions/*" = ["F401", "E402", "UP"]
+"test/**" = ["TID252"]
 
 [tool.uv.sources]
 neuralqxlab-sphinx-theme = { git = "https://github.com/NeuralQXLab/neuralqxlab-sphinx-theme" }
+# TODO: Remove this override once netket>=3.24.0 is released with the
+# nqxpack_registry entry point (netket/netket PR pending).
+netket = { git = "https://github.com/netket/netket", branch = "nqxpack-registry-entry-point" }

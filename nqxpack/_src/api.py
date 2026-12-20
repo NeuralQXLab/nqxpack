@@ -185,7 +185,6 @@ def load(path, *, options: dict | None = None):
             options=options,
             mode="load",
         ):
-
             state_obj_dict = json.loads(config)
 
             # Fix a but that appeared briefly
