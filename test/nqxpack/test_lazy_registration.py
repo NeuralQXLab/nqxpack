@@ -20,12 +20,10 @@ from nqxpack._src.lib_v1 import (
 
 from .. import common
 
-
 # A module whose *import* has the side effect of registering a custom
 # serializer/deserializer for the class it defines. The deserializer tags the
 # instance so we can tell it ran (instead of the default constructor path).
-_MODULE_SRC = textwrap.dedent(
-    """
+_MODULE_SRC = textwrap.dedent("""
     from nqxpack.registry import register_serialization
 
 
@@ -49,8 +47,7 @@ _MODULE_SRC = textwrap.dedent(
         _serialize,
         _deserialize,
     )
-    """
-)
+    """)
 
 
 @common.skipif_distributed

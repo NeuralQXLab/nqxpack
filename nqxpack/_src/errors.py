@@ -4,22 +4,19 @@ class NQXPackRegistryWarning(UserWarning):
 
 class MainScopeError(Exception):
     def __init__(self, name):
-        super().__init__(
-            f"""
+        super().__init__(f"""
             Impossible to serialize an object of type {name}.
 
             You cannot serialize objects defined in the main scope.
             Please define them in a module, and import the module.
 
             Of course, you will have to keep the module accessible to reload this file
-            """
-        )
+            """)
 
 
 class SerializationError(Exception):
     def __init__(self, typename, obj, path):
-        super().__init__(
-            f"""
+        super().__init__(f"""
             Impossible to serialize an object of type `{typename}` found at path
             `{path}`.
 
@@ -41,8 +38,7 @@ class SerializationError(Exception):
                     {typename}, serialization_function,
                     )
 
-            """
-        )
+            """)
 
 
 class JaxArraySerializationError(SerializationError):
@@ -73,13 +69,11 @@ class JaxArraySerializationError(SerializationError):
 
 class FutureVersionError(Exception):
     def __init__(self, file_version, max_version):
-        super().__init__(
-            f"""
+        super().__init__(f"""
             File was saved with a more recent version of nqxpack/netket_pro than your current installation:
 
                 File version      : {file_version}
                 Supported version : {max_version}
 
             Please update the library to a version that supports this file format.
-            """
-        )
+            """)

@@ -34,7 +34,7 @@ docs = [
 # Development tools
 [tool.black]
 line-length = 88
-target-version = ['py310', 'py311', 'py312', 'py313']
+target-version = ['py313']
 include = '\.pyi?$'
 exclude = '''/(\.eggs|\.git|\.hg|\.mypy_cache|\.tox|\.venv|_build|buck-out|build|dist)/'''
 
@@ -62,7 +62,7 @@ doctest_optionflags = "NORMALIZE_WHITESPACE IGNORE_EXCEPTION_DETAIL NUMBER"
 testpaths = ["test"]
 
 [tool.ruff]
-target-version = "py310"
+target-version = "py313"
 line-length = 88
 #exclude = []
 
