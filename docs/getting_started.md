@@ -22,10 +22,10 @@ pip install git+https://github.com/NeuralQXLab/nqxpack.git
 
 ### Requirements
 
-- Python ≥ 3.11
+- Python ≥ 3.13
 - JAX ≥ 0.4.35
-- Flax ≥ 0.10.2
-- NetKet > 3.18
+- Flax ≥ 0.12.0
+- NetKet ≥ 3.24 (optional, for NetKet type support)
 
 ## Quick Example
 
@@ -42,7 +42,7 @@ from flax import linen as nn
 model = nn.Sequential([nn.Dense(features=8), nn.gelu, nn.Dense(features=1)])
 variables = model.init(jax.random.key(0), jnp.ones((1, 4)))
 
-# nqxpack works with numpy arrays; convert from jax first
+# Convert JAX arrays to NumPy (nqxpack does not serialize raw JAX arrays)
 variables_np = jax.tree.map(np.asarray, variables)
 
 # Save — the file gets a .nk extension automatically
