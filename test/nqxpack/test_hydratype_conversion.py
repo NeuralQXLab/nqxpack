@@ -5,7 +5,7 @@ from nqxpack._src.lib_v1 import (
 
 from omegaconf import DictConfig, ListConfig
 
-from .. import common
+from test import common
 
 
 @common.skipif_distributed

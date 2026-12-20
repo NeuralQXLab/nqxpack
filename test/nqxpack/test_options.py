@@ -12,7 +12,7 @@ from nqxpack.registry import (
 )
 from nqxpack._src.lib_v1.options import register_option
 
-from .. import common
+from test import common
 
 
 class Widget:
