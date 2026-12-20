@@ -1,3 +1,7 @@
+---
+orphan: true
+---
+
 # Saving and Loading variational states, and other NetKet objects
 
 A common paint point I've experienced and seen many people live through is how to save/load a variational state generated with NetKet.

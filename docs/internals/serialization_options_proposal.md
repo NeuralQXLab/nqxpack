@@ -1,3 +1,7 @@
+---
+orphan: true
+---
+
 # Per-call serialization options — design proposal
 
 > Supersedes the exploratory notes in `serialization_options.md`. The transport
