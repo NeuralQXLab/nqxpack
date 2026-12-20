@@ -1,6 +1,6 @@
 [project]
 name = "nqxpack"
-version = "0.1.17"
+version = "0.2.0"
 description = "Library to serialise objects arising from scientific and Machine Learning libraries, including NetKet."
 readme = "README.md"
 authors = [{ name = "Filippo Vicentini", email = "filippovicentini@gmail.com" }]
@@ -8,7 +8,7 @@ requires-python = ">=3.11"
 dependencies = ["jax>=0.4.35", "flax>=0.12.0", "numpy>=2", "orjson"]
 
 [project.optional-dependencies]
-netket = ["netket>=3.22.3"]
+netket = ["netket>=3.24.0"]
 all = ["nqxpack[netket]", "omegaconf>=2"]
 
 [project.scripts]
@@ -22,7 +22,7 @@ build-backend = "hatchling.build"
 dev = [
     "pre-commit>=4.1.0",
     "pytest>=8.3.4",
-    "netket>=3.22.3",
+    "netket>=3.24.0",
     "omegaconf>=2",
 ]
 docs = [
@@ -39,7 +39,7 @@ include = '\.pyi?$'
 exclude = '''/(\.eggs|\.git|\.hg|\.mypy_cache|\.tox|\.venv|_build|buck-out|build|dist)/'''
 
 [tool.bumpversion]
-current_version = "0.1.17"
+current_version = "0.2.0"
 commit = true
 tag = true
 tag_name = "v{new_version}"

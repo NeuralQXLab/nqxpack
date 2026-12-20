@@ -12,8 +12,6 @@ _BUILTIN = {
     "jax": ("nqxpack._src.registry.jax", "jax"),
     "flax": ("nqxpack._src.registry.flax", "flax"),
     "hydra": ("nqxpack._src.registry.hydra", "omegaconf"),
-    "netket": ("nqxpack._src.registry.netket", "netket"),
-    "netket_operator": ("nqxpack._src.registry.netket_operator", "netket"),
 }
 
 # Third-party packages register serializers by declaring an entry point in

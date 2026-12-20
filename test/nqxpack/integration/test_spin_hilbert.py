@@ -6,7 +6,7 @@ import pytest
 
 import nqxpack
 from nqxpack._src import distributed
-from nqxpack._src.registry.netket import _SPIN_HAS_INVERTED_ORDERING
+from netket._src.nqxpack_registry.serialization import _SPIN_HAS_INVERTED_ORDERING
 import netket as nk
 
 hilberts = {
