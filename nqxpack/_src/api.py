@@ -16,15 +16,16 @@ from nqxpack._src.metadata.generate_metadata import generate_metadata
 
 from nqxpack._src.io import DirectoryArchive, ZipArchive
 from nqxpack._src.errors import FutureVersionError
-from nqxpack._src.lib_v1 import VERSION as LIB_VERSION
-from nqxpack._src.registry import VERSION as REGISTRY_VERSION
+from nqxpack._src.format_versions import (
+    FORMAT_VERSION,
+    LIB_VERSION,
+    REGISTRY_VERSION,
+    METADATA_VERSION,
+)
 from nqxpack._src.registry._loader import load_all_available
-from nqxpack._src.metadata.generate_metadata import VERSION as METADATA_VERSION
 
 _CONFIG_FILENAME = "object.json"
 _METADATA_FILENAME = "metadata.json"
-
-_FORMAT_VERSION = 1.3
 
 versioninfo_info = {
     "lib": LIB_VERSION,
@@ -104,7 +105,7 @@ def save(object, path, *, zip: bool = True, options: dict | None = None):
                     f.write(data)
 
             metadata_json = generate_metadata(
-                format_version=_FORMAT_VERSION, versioninfo=versioninfo_info
+                format_version=FORMAT_VERSION, versioninfo=versioninfo_info
             )
             if jax.process_index() == 0:
                 with archive.open(_METADATA_FILENAME, "w") as f:
@@ -165,9 +166,9 @@ def load(path, *, options: dict | None = None):
             raise ValueError("Invalid file format.")
 
         file_version = metadata["format_version"]
-        if file_version > _FORMAT_VERSION:
+        if file_version > FORMAT_VERSION:
             # Do not attempt to load files from future versions
-            raise FutureVersionError(file_version, _FORMAT_VERSION)
+            raise FutureVersionError(file_version, FORMAT_VERSION)
         elif file_version <= 1.1:
             # v1.0 and v1.1 of the format did not have the asset manager, and where just storing the state object
             # directly in the zip file.
@@ -185,11 +186,11 @@ def load(path, *, options: dict | None = None):
             options=options,
             mode="load",
         ):
-
             state_obj_dict = json.loads(config)
 
-            # Fix a but that appeared briefly
-            # TODO: Put this somewhere reasoanbly
+            # Backward compatibility: files saved briefly had an incorrect
+            # MCState target path without the '#' prefix (which skips registry
+            # lookup). Fix it up before deserializing.
             if "_target_" in state_obj_dict:
                 if state_obj_dict["_target_"] == "netket.vqs.mc.mc_state.state.MCState":
                     state_obj_dict["_target_"] = "#netket.vqs.mc.mc_state.state.MCState"

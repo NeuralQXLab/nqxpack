@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 import nqxpack
-from nqxpack._src import distributed
+from ...common import distributed
 import netket as nk
 
 

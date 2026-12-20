@@ -7,7 +7,7 @@ import pytest
 
 import nqxpack
 import netket as nk
-from nqxpack._src import distributed
+from ...common import distributed
 
 hi = nk.hilbert.Spin(0.5, 4)
 g = nk.graph.Chain(4)

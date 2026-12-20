@@ -17,4 +17,4 @@ from nqxpack._src.lib_v1.asset_lib import (
     ArchiveAssetManager,
 )
 
-from .versioninfo import VERSION as VERSION
+from nqxpack._src.format_versions import LIB_VERSION as VERSION

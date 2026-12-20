@@ -18,7 +18,7 @@ from flax import nnx
 
 
 import nqxpack
-from nqxpack._src import distributed
+from ...common import distributed
 from netket._src.nqxpack_registry.serialization import _sort_numeric_string_keys
 import netket as nk
 
