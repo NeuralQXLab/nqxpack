@@ -41,7 +41,7 @@ class PackingContext:
         self._options = options or {}  # validated user values (no defaults filled)
         self._mode = mode  # "save" | "load"
         self._read_options: set[str] = set()
-        self._option_scope_stack: list[dict[str, "OptionSpec"]] = []
+        self._option_scope_stack: list[dict[str, OptionSpec]] = []
 
         # Parse package versions from metadata if they exist
         if "packages" in metadata:

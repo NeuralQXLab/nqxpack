@@ -66,8 +66,7 @@ def register_option(spec: OptionSpec):
         spec.direction,
     ):
         raise ValueError(
-            f"Incompatible redeclaration of option {spec.name!r}: "
-            f"{existing} vs {spec}."
+            f"Incompatible redeclaration of option {spec.name!r}: {existing} vs {spec}."
         )
     # compatible same-name declaration -> one logical knob, nothing else to do.
 
