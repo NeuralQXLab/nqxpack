@@ -82,3 +82,6 @@ ignore = [
 
 [tool.uv.sources]
 neuralqxlab-sphinx-theme = { git = "https://github.com/NeuralQXLab/neuralqxlab-sphinx-theme" }
+# TODO: Remove this override once netket>=3.24.0 is released with the
+# nqxpack_registry entry point (netket/netket PR pending).
+netket = { git = "https://github.com/netket/netket", branch = "nqxpack-registry-entry-point" }

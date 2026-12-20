@@ -10,7 +10,6 @@ from nqxpack._src.lib_v1.custom_types import (
 from nqxpack._src.lib_v1 import register_serialization
 from nqxpack._src.contextmgr import current_context
 
-
 # Graph
 
 # flax.nnx
@@ -23,6 +22,7 @@ if flax_version >= (0, 10, 4):
     from flax.nnx.graph import IndexesPytreeDef
 
     register_automatic_serialization(IndexesPytreeDef, *IndexesPytreeDef._fields)
+
 
 # Sequence
 def serialize_sequential(seq: nnx.Sequential) -> dict:
